@@ -1,7 +1,7 @@
 /** Edit this list before your first draw. Pins are optional but recommended. */
 export const participants = [
   { name: "Martina Anwar" }, { name: "Martina Mikhail" },
-  { name: "Marise Romany" }, { name: "Mariam Osama" },
+  { name: "Mariz Romany" }, { name: "Mariam Osama" },
   { name: "Mirna Osama" }, { name: "Demiana Ayman" },
   { name: "Madona Ashraf" }, { name: "Nancy Maged" },
 ] as const;

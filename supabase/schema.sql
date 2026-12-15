@@ -14,7 +14,7 @@ create table if not exists public.draws (
 );
 
 insert into public.participants (name) values
-  ('Martina Anwar'), ('Martina Mikhail'), ('Marise Romany'), ('Mariam Osama'),
+  ('Martina Anwar'), ('Martina Mikhail'), ('Mariz Romany'), ('Mariam Osama'),
   ('Mirna Osama'), ('Demiana Ayman'), ('Madona Ashraf'), ('Nancy Maged')
 on conflict (name) do nothing;
 
@@ -94,6 +94,9 @@ grant usage on schema public to service_role;
 -- but Postgres still requires explicit object-level grants.
 grant select, insert, update, delete on table public.participants, public.draws to service_role;
 grant execute on function public.draw_secret_santa(text) to service_role;
+
+-- Refresh Supabase's REST schema cache immediately after creating the tables.
+notify pgrst, 'reload schema';
 
 -- ADMIN RESET: run this any time you want a completely new game.
 -- delete from public.draws;
